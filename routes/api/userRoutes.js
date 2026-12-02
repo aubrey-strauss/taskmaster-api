@@ -21,16 +21,21 @@ router.post("/register", async (req, res) => {
 
 // POST /api/users/login - Authenticate a user and return a token
 router.post("/login", async (req, res) => {
+  try {
+  } catch (err) {
+    console.log(err);
+    res.status(500).json(err);
+  }
   const user = await User.findOne({ email: req.body.email });
-
+  // user enumeration: figuring out which emails have accounts from different error messages. The same message for both cases blocks it
   if (!user) {
-    return res.status(400).json({ message: "Can't find this user" });
+    return res.status(400).json({ message: "Incorrect email or password." }); // don't specify which one is wrong for security reasons
   }
 
   const correctPw = await user.isCorrectPassword(req.body.password);
 
   if (!correctPw) {
-    return res.status(400).json({ message: "Wrong password!" });
+    return res.status(400).json({ message: "Incorrect email or password." });
   }
 
   const token = signToken(user);
