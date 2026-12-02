@@ -1,9 +1,10 @@
 // recycled from secure-notes-api
+// changed notes to projects
 const router = require("express").Router();
 const userRoutes = require("./userRoutes");
-const noteRoutes = require("./noteRoutes");
+const projectRoutes = require("./projectRoutes");
 
 router.use("/users", userRoutes);
-router.use("/notes", noteRoutes);
+router.use("/projects", projectRoutes);
 
 module.exports = router;
