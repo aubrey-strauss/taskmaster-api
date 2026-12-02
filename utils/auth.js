@@ -1,3 +1,5 @@
+// recycled from secure-notes-api
+//both halves of JWT: making a token at login, and checking it on protected routes
 const jwt = require("jsonwebtoken");
 
 const secret = process.env.JWT_SECRET;

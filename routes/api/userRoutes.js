@@ -9,6 +9,12 @@ router.post("/register", async (req, res) => {
     const token = signToken(user);
     res.status(201).json({ token, user });
   } catch (err) {
+    if (err.code === 11000) {
+      // MongoDB's duplicate-key error, thrown when a value breaks a unique: true rule
+      return res
+        .status(400)
+        .json({ message: "That email or username is already in use." });
+    }
     res.status(400).json(err);
   }
 });

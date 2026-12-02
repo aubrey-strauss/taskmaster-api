@@ -1,3 +1,4 @@
+// recycled from secure-notes-api
 const { Schema, model } = require("mongoose");
 const bcrypt = require("bcrypt");
 
