@@ -1,4 +1,5 @@
 const User = require("./User");
 const Project = require("./Project"); // NEW: Project
+const Task = require("./Task");
 
-module.exports = { User, Project }; // NEW: Project
+module.exports = { User, Project, Task }; // NEW: Task
