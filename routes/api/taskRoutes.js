@@ -82,4 +82,30 @@ router.put("/tasks/:taskId", authMiddleware, async (req, res) => {
   }
 });
 
+// DELETE /api/tasks/:taskId - Delete a task (owner of the parent project only)
+router.delete("/tasks/:taskId", authMiddleware, async (req, res) => {
+  try {
+    const task = await Task.findById(req.params.taskId);
+    if (!task) {
+      return res.status(404).json({ message: "No task found with this id!" });
+    }
+    const project = await Project.findById(task.project);
+    if (!project) {
+      return res
+        .status(404)
+        .json({ message: "No project found for this task!" });
+    }
+    if (project.user.toString() !== req.user._id) {
+      return res
+        .status(403)
+        .json({ message: "User is not authorized to delete this task." });
+    }
+    await Task.findByIdAndDelete(req.params.taskId);
+    res.json({ message: "Task deleted successfully." });
+  } catch (err) {
+    console.log(err);
+    res.status(400).json(err);
+  }
+});
+
 module.exports = router;
